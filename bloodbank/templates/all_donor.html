@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Blood Bank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <style>
+        .table th,
+        .table td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">🩸 Donor Management</a>
+            <!-- Google Translate Dropdown -->
+            <div id="google_translate_element" class="ms-3"></div>
+            <a href="{% url 'admin_login' %}" class="btn btn-light">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-danger">📋 Registered Donor List</h4>
+
+                    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-danger">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+
+                <!-- Donor Table -->
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th>#</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Blood Group</th>
+                                <th>Location</th>
+                                <th>Age</th>
+                                <th>Weight</th>
+                                <th>Illness</th>
+                                <th>Recent Surgery/Tattoo</th>
+                                <th>Last Donation Date</th>
+                                <th>Next Eligible Date</th>
+
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for donor in donors %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ donor.user.first_name }}</td>
+                                <td>{{ donor.user.last_name }}</td>
+                                <td>{{ donor.user.email }}</td>
+                                <td>{{ donor.phone }}</td>
+                                <td>{{ donor.blood_group }}</td>
+                                <td>{{ donor.location }}</td>
+                                <td>{{ donor.age }}</td>
+                                <td>{{ donor.weight }}</td>
+                                <td>{{ donor.illness }}</td>
+                                <td> {{donor.recent_surgery_tattoo}}</td>
+                                <td>
+                                    {% if donor.last_donation_date %}
+                                    {{ donor.last_donation_date|date:"F j, Y" }}
+                                    {% else %}
+                                    <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if donor.next_eligible_date %}
+                                    {{ donor.next_eligible_date|date:"F j, Y" }}
+                                    {% else %}
+                                    <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <a href="{% url 'accept_donor' donor.id %}" class="btn btn-success btn-sm mb-1">
+                                        <i class="fas fa-check-circle"></i> Accept
+                                    </a><br>
+                                    <a href="{% url 'delete_donor' donor.id %}" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Are you sure you want to delete this donor?')">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="12" class="text-center text-muted">No donors found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                { pageLanguage: 'en' },
+                'google_translate_element'
+            );
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

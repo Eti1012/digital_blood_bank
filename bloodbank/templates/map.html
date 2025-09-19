@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Blood Bank</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #map {
+            height: 90vh;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🩸 Live Blood Donor Map</h2>
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        // Initialize map centered on Bangladesh
+        const map = L.map('map').setView([23.8103, 90.4125], 7); // Dhaka
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+        }).addTo(map);
+
+        // Load donor data from API
+        fetch('/api/donor-locations/')
+
+
+            .then(response => response.json())
+            .then(donors => {
+                donors.forEach(donor => {
+                    L.marker([donor.lat, donor.lng])
+                        .addTo(map)
+                        .bindPopup(`
+                            <b>${donor.name}</b><br>
+                            Blood Group: <strong>${donor.blood_group}</strong><br>
+                            Location: ${donor.location}
+                        `);
+                });
+            })
+            .catch(error => console.error('Error loading donor data:', error));
+    </script>
+
+</body>
+
+</html>
